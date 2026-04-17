@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="description" content="Smart Public Transport Guidance System — Navigate your city with ease">
+  <meta name="theme-color" content="#0D2040">
+  
+  <!-- Prevent zoom on kiosk mode -->
+  <meta name="HandheldFriendly" content="True">
+
+  <!-- PWA Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <title>TransitGuide — Smart Public Transport System</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SKIP TO MAIN CONTENT (Accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- GLOBAL HEADER -->
+  <header class="global-header" role="banner">
+    <div class="header-logo">
+      <div class="logo-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="20" height="20" rx="4" fill="none" stroke="white" stroke-width="1.5"/>
+          <rect x="3" y="8" width="16" height="3" rx="1.5" fill="white"/>
+          <rect x="9" y="8" width="4" height="10" rx="1.5" fill="white"/>
+          <circle cx="5" cy="9.5" r="1.5" fill="#3B82F6"/>
+          <circle cx="11" cy="9.5" r="1.5" fill="#3B82F6"/>
+          <circle cx="17" cy="9.5" r="1.5" fill="#3B82F6"/>
+        </svg>
+      </div>
+      <span class="logo-text">Transit<span>Guide</span></span>
+    </div>
+    
+    <div class="header-center">
+      <nav class="progress-nav" aria-label="Journey progress" id="progress-nav">
+        <!-- Injected by JS -->
+      </nav>
+    </div>
+    
+    <div class="header-actions">
+      <!-- Live clock -->
+      <div class="live-clock" id="live-clock" aria-live="polite" aria-label="Current time">
+        <span id="clock-time">--:--</span>
+      </div>
+      
+      <!-- Language toggle button -->
+      <button class="icon-btn" id="language-btn" aria-label="Change language" title="Change language">
+        <i data-lucide="globe"></i>
+      </button>
+      
+      <!-- Accessibility toggle -->
+      <button class="icon-btn" id="accessibility-btn" aria-label="Accessibility options" title="Accessibility options">
+        <i data-lucide="accessibility"></i>
+      </button>
+      
+      <!-- Audio toggle -->
+      <button class="icon-btn" id="audio-btn" aria-label="Toggle audio guidance" title="Toggle audio guidance" aria-pressed="false">
+        <i data-lucide="volume-2"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main id="main-content" class="app-container" role="main">
+    <div id="screen-container" class="screen-container">
+      <!-- Dynamically injected screens -->
+    </div>
+  </main>
+
+  <!-- ACCESSIBILITY PANEL (Overlay) -->
+  <aside id="accessibility-panel" class="accessibility-panel" role="dialog" aria-modal="true" aria-label="Accessibility settings" aria-hidden="true">
+    
+    <div class="panel-header">
+      <h2 class="panel-title">
+        <i data-lucide="accessibility"></i>
+        Accessibility Options
+      </h2>
+      <button class="panel-close-btn" id="close-accessibility-panel" aria-label="Close accessibility panel">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    
+    <div class="panel-content">
+      
+      <!-- TEXT SIZE -->
+      <div class="option-group">
+        <label class="option-group-label">Text Size</label>
+        <div class="font-size-controls" role="group" aria-label="Text size controls">
+          <button class="font-size-btn" data-size="small" aria-label="Small text">A<sup>-</sup></button>
+          <button class="font-size-btn active" data-size="normal" aria-label="Normal text" aria-pressed="true">A</button>
+          <button class="font-size-btn" data-size="large" aria-label="Large text">A<sup>+</sup></button>
+          <button class="font-size-btn" data-size="xlarge" aria-label="Extra large text">A<sup>++</sup></button>
+        </div>
+      </div>
+      
+      <!-- TOGGLES -->
+      <div class="option-toggle-list">
+        
+        <div class="option-toggle-item">
+          <div class="option-info">
+            <span class="option-title">High Contrast</span>
+            <span class="option-desc">Increases color contrast for better visibility</span>
+          </div>
+          <label class="toggle-switch" aria-label="Toggle high contrast mode">
+            <input type="checkbox" id="toggle-contrast" role="switch" aria-checked="false">
+            <span class="toggle-thumb"></span>
+          </label>
+        </div>
+        
+        <div class="option-toggle-item">
+          <div class="option-info">
+            <span class="option-title">Reduce Motion</span>
+            <span class="option-desc">Turns off animations and transitions</span>
+          </div>
+          <label class="toggle-switch" aria-label="Toggle reduced motion">
+            <input type="checkbox" id="toggle-motion" role="switch" aria-checked="false">
+            <span class="toggle-thumb"></span>
+          </label>
+        </div>
+        
+        <div class="option-toggle-item">
+          <div class="option-info">
+            <span class="option-title">Audio Guidance</span>
+            <span class="option-desc">Reads instructions aloud using your device</span>
+          </div>
+          <label class="toggle-switch" aria-label="Toggle audio guidance">
+            <input type="checkbox" id="toggle-audio-guidance" role="switch" aria-checked="false">
+            <span class="toggle-thumb"></span>
+          </label>
+        </div>
+        
+        <div class="option-toggle-item">
+          <div class="option-info">
+            <span class="option-title">Large Touch Targets</span>
+            <span class="option-desc">Makes all buttons larger for easier tapping</span>
+          </div>
+          <label class="toggle-switch" aria-label="Toggle large touch targets">
+            <input type="checkbox" id="toggle-large-targets" role="switch" aria-checked="false">
+            <span class="toggle-thumb"></span>
+          </label>
+        </div>
+        
+      </div>
+      
+      <!-- CURRENT LANGUAGE -->
+      <div class="option-group">
+        <label class="option-group-label">Language / भाषा</label>
+        <div class="language-quick-select" id="panel-language-select">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+      
+    </div>
+    
+  </aside>
+  
+  <!-- LANGUAGE PANEL (Overlay) -->
+  <aside id="language-panel" class="language-panel" role="complementary" aria-label="Language selection" aria-hidden="true">
+    <!-- Injected by JS -->
+  </aside>
+
+  <!-- BACKDROP for overlays -->
+  <div id="overlay-backdrop" class="overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- AUDIO GUIDANCE (hidden) -->
+  <div id="audio-system" aria-hidden="true" style="display:none;">
+    <audio id="chime-audio" preload="auto"></audio>
+  </div>
+
+  <!-- Scripts (in order) -->
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide icons after DOM is ready
+    lucide.createIcons();
+  </script>
+</body>
+</html>

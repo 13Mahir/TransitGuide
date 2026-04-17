@@ -1,0 +1,17 @@
+{
+  "name": "sptgs-prototype",
+  "version": "1.0.0",
+  "description": "Smart Public Transport Guidance System Prototype",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "transit",
+    "gui",
+    "kiosk",
+    "accessibility"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
